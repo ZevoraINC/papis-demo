@@ -26,7 +26,7 @@
     revealed = true;
     document.documentElement.classList.remove("gsap-on");
     try {
-      gsap.set(".line__inner, .anim-fade, .split-reveal, .camera__content, .over__cols, .menu__row, .menu__group, .regel, .bezoek__grid > *", {
+      gsap.set(".line__inner, .anim-fade, .split-reveal, .hero__photo, .werk__item, .werk__frame img, .camera__content, .over__cols, .menu__row, .menu__group, .regel, .bezoek__grid > *", {
         clearProps: "all"
       });
     } catch (e) { /* content is visible via class removal regardless */ }
@@ -48,7 +48,20 @@
     var intro = gsap.timeline({ delay: 0.15 });
     intro
       .to(".hero .line__inner", { y: 0, duration: 1, stagger: 0.12 })
-      .to(".hero .anim-fade", { opacity: 1, duration: 0.8, stagger: 0.12 }, "-=0.5");
+      .fromTo(".hero__photo",
+        { opacity: 0, y: 56, rotate: 0 },
+        { opacity: 1, y: 0, rotate: function (i) { return i === 0 ? -2.5 : 2; }, duration: 1.1, stagger: 0.16, clearProps: "rotate" },
+        "-=0.7")
+      .to(".hero .anim-fade", { opacity: 1, duration: 0.8, stagger: 0.12 }, "-=0.6");
+
+    // --- Hero photos: slow parallax drift while scrolling away ---
+    gsap.utils.toArray(".hero__photo").forEach(function (el, i) {
+      gsap.to(el, {
+        yPercent: i === 0 ? -10 : 8,
+        ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.5 }
+      });
+    });
 
     // --- Generic reveal helper ---
     function reveal(targets, opts) {
@@ -72,6 +85,30 @@
     reveal(".regel", { y: 30 });
     reveal(".bezoek__grid > *", { y: 30 });
     reveal(".menu__group", { y: 20 });
+
+    // --- Werk-galerij: wipe-reveal + Ken Burns per foto ---
+    gsap.utils.toArray(".werk__item").forEach(function (item, i) {
+      var img = item.querySelector(".werk__frame img");
+      var tl = gsap.timeline({
+        scrollTrigger: { trigger: item, start: "top 88%" },
+        delay: (i % 4) * 0.09
+      });
+      tl.fromTo(item,
+        { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
+        { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power4.out", clearProps: "clipPath" });
+      if (img) {
+        tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.2, clearProps: "scale" }, 0);
+      }
+    });
+
+    // --- Werk-galerij: kolommen driften uit elkaar tijdens scroll ---
+    gsap.utils.toArray(".werk__item").forEach(function (item, i) {
+      gsap.to(item, {
+        yPercent: i % 2 === 0 ? -5 : 5,
+        ease: "none",
+        scrollTrigger: { trigger: ".werk__grid", start: "top bottom", end: "bottom top", scrub: 0.7 }
+      });
+    });
 
     // --- Menu rows: quick stagger per row ---
     gsap.utils.toArray(".menu__row").forEach(function (row) {
