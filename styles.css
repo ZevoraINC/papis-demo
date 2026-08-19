@@ -8,8 +8,8 @@
   --bone-dim: #b9b5aa;
   --acid: #d8ff3e;
   --hairline: rgba(242, 239, 232, 0.14);
-  --display: "Anton", "Arial Narrow", sans-serif;
-  --body: "Space Grotesk", "Helvetica Neue", sans-serif;
+  --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --body: "Familjen Grotesk", "Helvetica Neue", sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -112,10 +112,9 @@ a { color: inherit; }
 }
 .hero__title {
   font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(3rem, 11.5vw, 9.5rem);
-  line-height: 0.98;
-  letter-spacing: 0.01em;
+  font-size: clamp(2.6rem, 9vw, 7.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   margin-bottom: 2.4rem;
 }
@@ -126,7 +125,10 @@ a { color: inherit; }
   color: transparent;
   -webkit-text-stroke: 2px var(--bone);
 }
-@media (max-width: 600px) { .outline { -webkit-text-stroke-width: 1.3px; } }
+@media (max-width: 600px) {
+  /* outline stroke gets muddy at small sizes — render solid instead */
+  .outline { color: var(--bone); -webkit-text-stroke: 0; }
+}
 
 .hero__meta {
   display: flex;
@@ -192,8 +194,7 @@ a { color: inherit; }
 .section__kicker--dark { color: var(--ink); }
 .section__title {
   font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
   line-height: 1;
   text-transform: uppercase;
   margin-bottom: 2.5rem;
@@ -230,7 +231,7 @@ a { color: inherit; }
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: var(--display);
-  font-size: clamp(8rem, 30vw, 26rem);
+  font-size: clamp(7rem, 26vw, 22rem);
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(10, 10, 10, 0.14);
   white-space: nowrap;
@@ -240,8 +241,7 @@ a { color: inherit; }
 .camera__content { position: relative; max-width: 60rem; }
 .camera__title {
   font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  font-size: clamp(2.5rem, 7vw, 5.6rem);
   line-height: 0.98;
   margin-bottom: 1.6rem;
 }
@@ -359,7 +359,6 @@ a { color: inherit; }
 .bezoek__social { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 .tijden__title {
   font-family: var(--display);
-  font-weight: 400;
   font-size: 1.5rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -380,8 +379,7 @@ a { color: inherit; }
 .slot { text-align: center; padding-bottom: clamp(5rem, 12vw, 9rem); }
 .slot__title {
   font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 8.5vw, 7rem);
+  font-size: clamp(2.3rem, 7.5vw, 6rem);
   line-height: 1;
   text-transform: uppercase;
   margin-bottom: 2.2rem;
@@ -419,6 +417,14 @@ a { color: inherit; }
   color: var(--ink);
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
   pointer-events: none;
+}
+
+/* ---------- Display type: Bricolage Grotesque, ExtraBold Condensed ---------- */
+.nav__brand, .hero__title, .stat__num, .marquee__track, .section__title,
+.camera__giant, .camera__title, .option__tag, .menu__price, .regel__num,
+.tijden__title, .slot__title {
+  font-weight: 800;
+  font-stretch: 75%;
 }
 
 /* ---------- Animation prep (removed when static / reduced motion) ---------- */
